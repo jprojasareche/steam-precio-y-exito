@@ -12,7 +12,6 @@ RAIZ = Path(__file__).resolve().parents[1]
 OUTPUTS = RAIZ / "outputs"
 DOCS = RAIZ / "docs"
 
-# Cambia esta URL por la de tu repositorio después de crearlo en GitHub
 URL_REPO = "https://github.com/jprojasareche/steam-precio-y-exito"
 URL_DATOS = "https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-07-30"
 

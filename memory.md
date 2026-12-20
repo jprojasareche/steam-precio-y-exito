@@ -16,9 +16,3 @@ Obtención, limpieza, análisis y página generados y verificados en local. Pend
 | Eliminar duplicados | Cambiado: la primera propuesta usaba juego + fecha + desarrollador y encontraba 0 duplicados; al revisar los 77 nombres repetidos se vio que eran re-listados con otra fecha → clave juego + desarrollador (41) | Inspección manual de los nombres repetidos (p. ej. "Brothers in Arms", 2005 y 2008) |
 | Tratar precio faltante como 0 | Rechazado: incluía juegos retirados (p. ej. "Sam & Max 104") | Revisión de ejemplos con precio NaN |
 | Correlación de Spearman | Aceptado, calculada como Pearson sobre rangos | Recalculada a mano con `rank()`: ρ = 0.39 |
-
-## Preguntas abiertas
-- ¿Conviene añadir géneros (otro dataset) para controlar el tipo de juego?
-
-## Próximo paso
-Crear repositorio en GitHub, subir la carpeta, activar Pages desde `/docs` y actualizar `URL_REPO` en `analysis/04_generar_pagina.py`.

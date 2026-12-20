@@ -1,0 +1,35 @@
+{
+  "filas_antes": 26688,
+  "filas_despues": 26643,
+  "filas_eliminadas": 45,
+  "pasos": [
+    {
+      "paso": "Registros originales",
+      "filas": 26688
+    },
+    {
+      "paso": "Eliminar juegos sin nombre (3)",
+      "filas": 26685
+    },
+    {
+      "paso": "Eliminar fechas que no se pudieron interpretar (1)",
+      "filas": 26684
+    },
+    {
+      "paso": "Eliminar re-listados duplicados por juego + desarrollador (41; filas idénticas: 0)",
+      "filas": 26643
+    }
+  ],
+  "faltantes_despues": {
+    "precio_usd": 3092,
+    "tiempo_prom_2sem_min": 9,
+    "tiempo_mediana_2sem_min": 12,
+    "metascore": 23810
+  },
+  "juegos_sin_precio": 3092,
+  "juegos_con_metascore": 2833,
+  "rango_anios": [
+    2004,
+    2018
+  ]
+}

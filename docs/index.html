@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué precio y qué calidad acompañan a un juego exitoso en Steam?</title>
+<style>
+  :root { --azul:#2563eb; --naranja:#ea580c; --tinta:#111827; --gris:#6b7280; --fondo:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta);
+         background:var(--fondo); line-height:1.6; }
+  header { background:#0f172a; color:#fff; padding:3rem 1.25rem 2.5rem; }
+  header .wrap { max-width:960px; margin:auto; }
+  header p.kicker { color:#93c5fd; text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; margin:0 0 .5rem; }
+  header h1 { margin:0 0 .75rem; font-size:clamp(1.6rem,3.5vw,2.4rem); line-height:1.2; }
+  header p { margin:.25rem 0; color:#cbd5e1; max-width:720px; }
+  main { max-width:960px; margin:auto; padding:1.5rem 1.25rem 3rem; }
+  section { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:1.5rem; margin:1.25rem 0; }
+  h2 { margin-top:0; font-size:1.35rem; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+  .kpi { border-left:4px solid var(--azul); padding:.5rem .9rem; background:var(--fondo); border-radius:6px; }
+  .kpi b { display:block; font-size:1.6rem; }
+  .kpi span { color:var(--gris); font-size:.9rem; }
+  figure { margin:1rem 0; }
+  figure img { width:100%; height:auto; border:1px solid #e5e7eb; border-radius:8px; }
+  .interp { background:#eff6ff; border-left:4px solid var(--azul); padding:.75rem 1rem; border-radius:6px; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; }
+  th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid #e5e7eb; }
+  td:not(:first-child), th:not(:first-child) { text-align:right; }
+  .scroll { overflow-x:auto; }
+  ol li, ul li { margin:.35rem 0; }
+  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:1rem; }
+  a { color:var(--azul); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kicker">Proyecto de ciencia de datos · Fundamentos de Ciencia de Datos</p>
+  <h1>¿Qué precio y qué calidad acompañan a un juego exitoso en Steam?</h1>
+  <p>Análisis de 26,643 juegos de PC publicados en Steam entre 2004 y 2018, pensado para
+     estudios independientes que deben decidir el precio de lanzamiento de su juego.</p>
+</div></header>
+<main>
+
+<section>
+  <h2>Resumen</h2>
+  <div class="kpis">
+    <div class="kpi"><b>26,643</b><span>juegos analizados (2004–2018)</span></div>
+    <div class="kpi"><b>67.2%</b><span>tiene menos de 20 mil propietarios</span></div>
+    <div class="kpi"><b>9.3%</b><span>llega a 200 mil propietarios o más</span></div>
+    <div class="kpi"><b>0.39</b><span>correlación (Spearman) entre Metascore y propietarios</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Pregunta, datos y alcance</h2>
+  <p><strong>Pregunta principal:</strong> ¿qué rango de precio y qué nivel de calidad (nota de la crítica) se asocian
+  con que un juego de PC en Steam alcance una base grande de jugadores (200 mil propietarios o más)?</p>
+  <p><strong>Para quién:</strong> un estudio independiente que prepara el lanzamiento de su juego y debe decidir el precio
+  y cuánto invertir en pulir la calidad antes de salir.</p>
+  <p><strong>Datos:</strong> estimaciones de Steam Spy recopiladas por Liza Wood y publicadas en el proyecto
+  <a href="https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-07-30">TidyTuesday (30/07/2019)</a> bajo licencia CC0 (uso libre). Variables: nombre, fecha de lanzamiento,
+  precio en US$, rango estimado de propietarios, desarrollador, publicador, tiempo de juego promedio y mediano en
+  las últimas 2 semanas (minutos) y Metascore (0–100).</p>
+</section>
+
+<section>
+  <h2>2. Limpieza de datos</h2>
+  <p>El script <code>analysis/02_limpieza.py</code> quita espacios duros y espacios sobrantes, convierte la fecha de texto
+  a fecha, convierte el rango de propietarios en una categoría ordenada con mínimo, máximo y punto medio, marca los juegos
+  sin precio (gratuitos o retirados) sin inventar un valor, y elimina juegos re-listados con el mismo nombre y desarrollador.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Paso</th><th>Registros</th></tr></thead>
+    <tbody><tr><td>Registros originales</td><td>26,688</td></tr><tr><td>Eliminar juegos sin nombre (3)</td><td>26,685</td></tr><tr><td>Eliminar fechas que no se pudieron interpretar (1)</td><td>26,684</td></tr><tr><td>Eliminar re-listados duplicados por juego + desarrollador (41; filas idénticas: 0)</td><td>26,643</td></tr><tr><td><strong>Registros finales</strong></td><td><strong>26,643</strong></td></tr></tbody>
+  </table></div>
+  <p>Valores faltantes que se conservan: precio en 3,092 juegos (gratis o sin precio) y Metascore
+  en 23,810 juegos (solo 2,833 tienen nota de la crítica).</p>
+</section>
+
+<section>
+  <h2>3. Estadísticas descriptivas</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Variable</th><th>n</th><th>Media</th><th>Mediana</th><th>Desv. est.</th><th>Mín.</th><th>Máx.</th></tr></thead>
+    <tbody><tr><td>Precio (US$, juegos con precio)</td><td>23,551</td><td>8.95</td><td>5.99</td><td>12.17</td><td>0.49</td><td>595.99</td></tr><tr><td>Metascore (juegos con nota)</td><td>2,833</td><td>71.87</td><td>73.00</td><td>11.01</td><td>20.00</td><td>98.00</td></tr><tr><td>Propietarios estimados (punto medio)</td><td>26,643</td><td>151,210.26</td><td>10,000.00</td><td>1,447,632.11</td><td>10,000.00</td><td>150,000,000.00</td></tr><tr><td>Tiempo de juego mediano últimas 2 semanas (min)</td><td>26,631</td><td>5.16</td><td>0.00</td><td>68.95</td><td>0.00</td><td>3,293.00</td></tr></tbody>
+  </table></div>
+  <p>La media de propietarios (151,210) es muy superior a la mediana
+  (10,000): unos pocos juegos concentran a la mayoría de jugadores. Por eso se usan
+  porcentajes y medianas en lugar de promedios.</p>
+</section>
+
+<section>
+  <h2>4. Visualizaciones</h2>
+
+  <h3>P1. ¿Cuántos juegos se lanzan en Steam cada año?</h3>
+  <figure><img src="img/fig1_lanzamientos_por_anio.png" alt="Barras con el número de juegos lanzados por año en Steam"></figure>
+  <p class="interp">Los lanzamientos pasaron de 556
+  en 2013 a 8,845 en 2018. La competencia por la atención del jugador
+  se multiplicó: entre los juegos lanzados en 2018 solo el 2.1% alcanzó 200 mil propietarios,
+  frente al 37.6% de los lanzados en 2013 (los juegos recientes también han tenido menos tiempo para venderse).</p>
+
+  <h3>P2. ¿Qué rango de precio tiene más juegos con 200 mil propietarios o más?</h3>
+  <figure><img src="img/fig2_exito_por_precio.png" alt="Porcentaje de juegos con al menos 200 mil propietarios por rango de precio"></figure>
+  <p class="interp">Los juegos baratos son los menos exitosos: solo el 4.2% de los juegos de menos de US$5
+  llega a 200 mil propietarios, frente al 15.3% entre US$10 y 19.99 y el 24.5%
+  entre US$20 y 39.99. Un precio bajo no compensa la falta de visibilidad; probablemente el precio refleja la inversión y la
+  ambición del juego, no su causa.</p>
+
+  <h3>P3. ¿Una mejor nota de la crítica se asocia con más propietarios?</h3>
+  <figure><img src="img/fig3_metascore_vs_propietarios.png" alt="Diagramas de caja de propietarios según rango de Metascore"></figure>
+  <p class="interp">Sí. Entre los juegos con Metascore, el 16.1% de los que tienen menos de 60 puntos supera 200 mil
+  propietarios, contra el 64.2% de los que obtienen 80–89 y el 74.7% de los de 90 o más.
+  La mediana sube de 35,000 a 1,500,000 propietarios. La correlación
+  de Spearman es moderada (ρ = 0.39). Además, tener una reseña ya es señal de visibilidad: el
+  41.5% de los juegos con nota supera 200 mil propietarios, frente al 5.5% de los que no tienen.</p>
+
+  <h3>P4. ¿Qué juegos se siguen jugando?</h3>
+  <figure><img src="img/fig4_juegos_activos.png" alt="Porcentaje de juegos con actividad en las últimas dos semanas por precio y Metascore"></figure>
+  <p class="interp">Solo el 3.2% de todos los juegos tuvo un tiempo de juego mediano mayor a cero en las dos
+  semanas medidas. La actividad crece con el precio (1.5% en juegos de menos de US$5 frente a
+  17.9% en los de US$40 o más) y con la nota de la crítica (2.4% con menos de 60
+  frente a 33.3% con 90 o más).</p>
+</section>
+
+<section>
+  <h2>5. Hallazgos</h2>
+  <ol>
+    <li><strong>Vender barato no garantiza alcance.</strong> Los juegos de menos de US$5 son el grupo más grande
+      (11,605 juegos) y el que menos llega a 200 mil propietarios (4.2%).
+      El rango de US$10–39.99 concentra tasas de éxito entre 15.3% y 24.5%.</li>
+    <li><strong>La calidad percibida marca una gran diferencia.</strong> Pasar de un Metascore menor a 60 a uno de 80–89 multiplica
+      por 4.0 la proporción de juegos que superan 200 mil propietarios.</li>
+    <li><strong>El mercado está saturado.</strong> En 2018 se lanzaron 8,845 juegos
+      y el 67.2% del catálogo tiene menos de 20 mil propietarios: destacar exige calidad y visibilidad, no solo precio.</li>
+  </ol>
+  <p><strong>Recomendación para un estudio indie:</strong> no competir por precio mínimo; ubicar el juego en un rango
+  de US$10–20 si su contenido lo justifica e invertir en pulir la calidad y conseguir reseñas de la crítica antes del lanzamiento.</p>
+</section>
+
+<section>
+  <h2>6. Limitaciones y ética</h2>
+  <ul>
+    <li>Los propietarios son <em>rangos estimados</em> por Steam Spy, no ventas reales; se usa el punto medio o el límite inferior.</li>
+    <li>El tiempo de juego corresponde solo a las 2 semanas previas a la recolección (2019), por eso muchos valores son cero.</li>
+    <li>Solo 2,833 juegos tienen Metascore, y suelen ser los más visibles (sesgo de selección).</li>
+    <li>Precio faltante mezcla juegos gratuitos y juegos retirados de la tienda; se analizan aparte.</li>
+    <li>Los datos muestran <em>asociación</em>, no causalidad: subir el precio de un juego no lo hará más exitoso.</li>
+    <li>Ética: los datos son agregados por juego, sin información personal de jugadores. Se cita la fuente y se respeta la licencia CC0.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Fuente y reproducibilidad</h2>
+  <p>Wood, L. (2019). <em>Video games dataset</em> [Conjunto de datos]. Steam Spy, vía R for Data Science Online Learning
+  Community, TidyTuesday. <a href="https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-07-30">https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-07-30</a></p>
+  <p>Código, datos y gráficos: <a href="https://github.com/jprojasareche/steam-precio-y-exito">https://github.com/jprojasareche/steam-precio-y-exito</a>. Todo lo que aparece en esta página fue generado
+  por los scripts de Python del repositorio (pandas y Matplotlib).</p>
+</section>
+</main>
+<footer>Proyecto académico · Fundamentos de Ciencia de Datos · Página generada por <code>analysis/04_generar_pagina.py</code></footer>
+</body>
+</html>

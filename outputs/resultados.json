@@ -1,0 +1,233 @@
+{
+  "descriptivas": [
+    {
+      "variable": "Precio (US$, juegos con precio)",
+      "n": 23551.0,
+      "media": 8.95,
+      "mediana": 5.99,
+      "desv_estandar": 12.17,
+      "minimo": 0.49,
+      "maximo": 595.99
+    },
+    {
+      "variable": "Metascore (juegos con nota)",
+      "n": 2833.0,
+      "media": 71.87,
+      "mediana": 73.0,
+      "desv_estandar": 11.01,
+      "minimo": 20.0,
+      "maximo": 98.0
+    },
+    {
+      "variable": "Propietarios estimados (punto medio)",
+      "n": 26643.0,
+      "media": 151210.26,
+      "mediana": 10000.0,
+      "desv_estandar": 1447632.11,
+      "minimo": 10000.0,
+      "maximo": 150000000.0
+    },
+    {
+      "variable": "Tiempo de juego mediano últimas 2 semanas (min)",
+      "n": 26631.0,
+      "media": 5.16,
+      "mediana": 0.0,
+      "desv_estandar": 68.95,
+      "minimo": 0.0,
+      "maximo": 3293.0
+    }
+  ],
+  "total_juegos": 26643,
+  "pct_exito_global": 9.3,
+  "pct_menos_20k": 67.2,
+  "pct_activos_global": 3.2,
+  "por_anio": [
+    {
+      "anio": 2004,
+      "juegos": 53,
+      "pct_exito": 28.3
+    },
+    {
+      "anio": 2005,
+      "juegos": 58,
+      "pct_exito": 25.9
+    },
+    {
+      "anio": 2006,
+      "juegos": 112,
+      "pct_exito": 25.9
+    },
+    {
+      "anio": 2007,
+      "juegos": 143,
+      "pct_exito": 43.4
+    },
+    {
+      "anio": 2008,
+      "juegos": 164,
+      "pct_exito": 38.4
+    },
+    {
+      "anio": 2009,
+      "juegos": 326,
+      "pct_exito": 34.4
+    },
+    {
+      "anio": 2010,
+      "juegos": 339,
+      "pct_exito": 26.5
+    },
+    {
+      "anio": 2011,
+      "juegos": 363,
+      "pct_exito": 36.4
+    },
+    {
+      "anio": 2012,
+      "juegos": 426,
+      "pct_exito": 41.1
+    },
+    {
+      "anio": 2013,
+      "juegos": 556,
+      "pct_exito": 37.6
+    },
+    {
+      "anio": 2014,
+      "juegos": 1352,
+      "pct_exito": 22.1
+    },
+    {
+      "anio": 2015,
+      "juegos": 2544,
+      "pct_exito": 14.4
+    },
+    {
+      "anio": 2016,
+      "juegos": 4503,
+      "pct_exito": 9.7
+    },
+    {
+      "anio": 2017,
+      "juegos": 6859,
+      "pct_exito": 4.4
+    },
+    {
+      "anio": 2018,
+      "juegos": 8845,
+      "pct_exito": 2.1
+    }
+  ],
+  "por_precio": [
+    {
+      "banda_precio": "Gratis / sin precio",
+      "juegos": 3092,
+      "pct_exito": 18.6,
+      "propietarios_mediana": 35000.0
+    },
+    {
+      "banda_precio": "< US$5",
+      "juegos": 11605,
+      "pct_exito": 4.2,
+      "propietarios_mediana": 10000.0
+    },
+    {
+      "banda_precio": "US$5–9.99",
+      "juegos": 6582,
+      "pct_exito": 7.4,
+      "propietarios_mediana": 10000.0
+    },
+    {
+      "banda_precio": "US$10–19.99",
+      "juegos": 4098,
+      "pct_exito": 15.3,
+      "propietarios_mediana": 10000.0
+    },
+    {
+      "banda_precio": "US$20–39.99",
+      "juegos": 970,
+      "pct_exito": 24.5,
+      "propietarios_mediana": 35000.0
+    },
+    {
+      "banda_precio": "≥ US$40",
+      "juegos": 296,
+      "pct_exito": 25.3,
+      "propietarios_mediana": 10000.0
+    }
+  ],
+  "por_metascore": [
+    {
+      "banda_metascore": "< 60",
+      "juegos": 373,
+      "pct_exito": 16.1,
+      "propietarios_mediana": 35000.0
+    },
+    {
+      "banda_metascore": "60–69",
+      "juegos": 665,
+      "pct_exito": 28.1,
+      "propietarios_mediana": 75000.0
+    },
+    {
+      "banda_metascore": "70–79",
+      "juegos": 1050,
+      "pct_exito": 42.1,
+      "propietarios_mediana": 150000.0
+    },
+    {
+      "banda_metascore": "80–89",
+      "juegos": 670,
+      "pct_exito": 64.2,
+      "propietarios_mediana": 350000.0
+    },
+    {
+      "banda_metascore": "90–100",
+      "juegos": 75,
+      "pct_exito": 74.7,
+      "propietarios_mediana": 1500000.0
+    }
+  ],
+  "spearman_metascore_propietarios": 0.39,
+  "pct_exito_sin_nota": 5.5,
+  "pct_exito_con_nota": 41.5,
+  "activos_por_precio": [
+    {
+      "banda_precio": "Gratis / sin precio",
+      "juegos": 3092,
+      "pct_activos": 4.6
+    },
+    {
+      "banda_precio": "< US$5",
+      "juegos": 11605,
+      "pct_activos": 1.5
+    },
+    {
+      "banda_precio": "US$5–9.99",
+      "juegos": 6582,
+      "pct_activos": 2.1
+    },
+    {
+      "banda_precio": "US$10–19.99",
+      "juegos": 4098,
+      "pct_activos": 5.4
+    },
+    {
+      "banda_precio": "US$20–39.99",
+      "juegos": 970,
+      "pct_activos": 12.7
+    },
+    {
+      "banda_precio": "≥ US$40",
+      "juegos": 296,
+      "pct_activos": 17.9
+    }
+  ],
+  "activos_por_metascore": {
+    "< 60": 2.4,
+    "60–69": 7.1,
+    "70–79": 10.9,
+    "80–89": 24.5,
+    "90–100": 33.3
+  }
+}

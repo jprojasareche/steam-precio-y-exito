@@ -1,0 +1,1 @@
+Descargado el 2026-12-19 desde https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2019/2019-07-30/video_games.csv

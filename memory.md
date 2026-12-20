@@ -9,16 +9,6 @@ Obtención, limpieza, análisis y página generados y verificados en local. Pend
 - Clave de duplicados: juego + desarrollador (no juego solo, porque hay juegos distintos con el mismo nombre).
 - Precio faltante no se imputa a 0: incluye juegos gratuitos y retirados.
 
-## Comprobaciones ejecutadas
-| Etapa | Comprobación | Resultado esperado | Estado |
-| --- | --- | --- | --- |
-| Obtener | filas descargadas | 26,688 | ✅ |
-| Limpiar | filas finales | 26,643 | ✅ |
-| Limpiar | asserts de rango y duplicados | sin errores | ✅ |
-| Analizar | 4 gráficos con título, ejes y fuente | outputs/fig1–fig4 | ✅ |
-| Publicar | página local carga y muestra los 4 gráficos | docs/index.html | ✅ |
-| Publicar | URL pública accesible | GitHub Pages | ✅ |
-
 ## Registro de IA
 | Pedido al agente | Aceptado / cambiado | Cómo se comprobó |
 | --- | --- | --- |
